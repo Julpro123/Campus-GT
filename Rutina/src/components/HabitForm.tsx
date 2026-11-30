@@ -1,7 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import type { HabitInput } from '../types';
-
-export const HABIT_COLORS = ['#ef4444', '#f97316', '#eab308', '#22c55e', '#06b6d4', '#3b82f6', '#8b5cf6', '#ec4899'];
+import { HABIT_COLORS, validateHabitInput } from '../lib/validation';
 
 interface Props {
   initial?: HabitInput;
@@ -18,26 +17,13 @@ export function HabitForm({ initial, submitLabel, onSubmit, onCancel }: Props) {
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    const n = nombre.trim();
-    if (n === '') {
-      setError('El nombre no puede estar vacío.');
-      return;
-    }
-    if (n.length > 40) {
-      setError('El nombre no puede superar los 40 caracteres.');
-      return;
-    }
-    const f = Number(frecuencia);
-    if (!Number.isInteger(f) || f < 1 || f > 7) {
-      setError('La frecuencia debe ser un número entero entre 1 y 7.');
-      return;
-    }
-    if (!HABIT_COLORS.includes(color)) {
-      setError('Elegí un color válido.');
+    const result = validateHabitInput({ nombre, color, frecuencia });
+    if (!result.ok) {
+      setError(result.error);
       return;
     }
     setError(null);
-    onSubmit({ nombre: n, color, frecuenciaObjetivo: f });
+    onSubmit(result.value);
     if (!initial) {
       setNombre('');
       setFrecuencia('7');
