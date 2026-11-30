@@ -16,3 +16,12 @@ npm install
 npm run dev
 npm test
 ```
+
+- **TP4:** backend de Rutina en Node + Express + TypeScript (`Rutina/server/`), separado en Controller, Service y Repository, con `POST /api/habits` y `GET /api/habits`.
+
+```bash
+cd Rutina/server
+npm install
+npm start   # http://localhost:3000/api/habits
+npm test
+```
